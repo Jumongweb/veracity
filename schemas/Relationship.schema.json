@@ -1,0 +1,69 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "basis": {
+      "title": "Basis",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "family": {
+      "enum": [
+        "corporate_link",
+        "evidence_dependency"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "limitations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "method_version": {
+      "title": "Method Version",
+      "type": "string"
+    },
+    "object_id": {
+      "title": "Object Id",
+      "type": "string"
+    },
+    "predicate": {
+      "title": "Predicate",
+      "type": "string"
+    },
+    "relationship_id": {
+      "title": "Relationship Id",
+      "type": "string"
+    },
+    "state": {
+      "title": "State",
+      "type": "string"
+    },
+    "subject_id": {
+      "title": "Subject Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "relationship_id",
+    "subject_id",
+    "object_id",
+    "family",
+    "predicate",
+    "state",
+    "basis",
+    "method_version"
+  ],
+  "title": "Relationship",
+  "type": "object"
+}

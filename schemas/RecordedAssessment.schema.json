@@ -1,0 +1,655 @@
+{
+  "$defs": {
+    "AssessmentRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "assessed_at": {
+          "title": "Assessed At",
+          "type": "string"
+        },
+        "assessment_id": {
+          "title": "Assessment Id",
+          "type": "string"
+        },
+        "evidence_groups": {
+          "default": [],
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Evidence Groups",
+          "type": "array"
+        },
+        "failure_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure Reason"
+        },
+        "findings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "inputs_digest": {
+          "title": "Inputs Digest",
+          "type": "string"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "methods": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Methods",
+          "type": "object"
+        },
+        "missing_data": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MissingData"
+          },
+          "title": "Missing Data",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "relationships": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Relationship"
+          },
+          "title": "Relationships",
+          "type": "array"
+        },
+        "requirement_ref": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Requirement Ref",
+          "type": "object"
+        },
+        "rule_branch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Branch"
+        },
+        "schema_version": {
+          "default": "assessment-0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "enum": [
+                "ESTABLISHED",
+                "NOT_ESTABLISHED",
+                "INDETERMINATE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "failed",
+            "unavailable",
+            "superseded"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "subject_id": {
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "trace": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TraceNode"
+          },
+          "title": "Trace",
+          "type": "array"
+        },
+        "trace_complete": {
+          "default": true,
+          "title": "Trace Complete",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "assessment_id",
+        "status",
+        "requirement_ref",
+        "subject_id",
+        "scope",
+        "assessed_at",
+        "inputs_digest"
+      ],
+      "title": "AssessmentRecord",
+      "type": "object"
+    },
+    "Context": {
+      "additionalProperties": false,
+      "properties": {
+        "assessed_at": {
+          "title": "Assessed At",
+          "type": "string"
+        },
+        "evidence_status": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvidenceStatus"
+          },
+          "title": "Evidence Status",
+          "type": "array"
+        },
+        "missing_blobs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Blobs",
+          "type": "array"
+        },
+        "purpose_id": {
+          "title": "Purpose Id",
+          "type": "string"
+        },
+        "resolution_status": {
+          "default": "resolved_to_ratified_template",
+          "enum": [
+            "resolved_to_ratified_template",
+            "needs_human",
+            "unresolved",
+            "rejected_out_of_scope"
+          ],
+          "title": "Resolution Status",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "subject": {
+          "$ref": "#/$defs/Subject"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "assessed_at",
+        "purpose_id",
+        "scope",
+        "subject"
+      ],
+      "title": "Context",
+      "type": "object"
+    },
+    "EvidenceStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "present",
+            "missing_not_provided",
+            "not_found",
+            "source_unavailable",
+            "forbidden_or_not_authorised",
+            "stale_or_rollback_suspected"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "status"
+      ],
+      "title": "EvidenceStatus",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "capture_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Capture Ids",
+          "type": "array"
+        },
+        "evidence_id": {
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "method_id": {
+          "title": "Method Id",
+          "type": "string"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "external_capture",
+            "deterministic_artefact",
+            "requester_supplied",
+            "derived"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "finding_id",
+        "name",
+        "value",
+        "role",
+        "origin",
+        "evidence_id",
+        "method_id",
+        "method_version"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "IdentifierLock": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "jurisdiction": {
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "locked_at": {
+          "title": "Locked At",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "human_confirmed",
+            "caller_asserted",
+            "deterministic_unique_match"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "purpose_id": {
+          "title": "Purpose Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "purpose_id",
+        "entity_id",
+        "jurisdiction",
+        "locked_at"
+      ],
+      "title": "IdentifierLock",
+      "type": "object"
+    },
+    "MissingData": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_role": {
+          "title": "Evidence Role",
+          "type": "string"
+        },
+        "explanation": {
+          "title": "Explanation",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "evidence_role",
+        "explanation"
+      ],
+      "title": "MissingData",
+      "type": "object"
+    },
+    "Relationship": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "family": {
+          "enum": [
+            "corporate_link",
+            "evidence_dependency"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "object_id": {
+          "title": "Object Id",
+          "type": "string"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "relationship_id": {
+          "title": "Relationship Id",
+          "type": "string"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "subject_id": {
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "relationship_id",
+        "subject_id",
+        "object_id",
+        "family",
+        "predicate",
+        "state",
+        "basis",
+        "method_version"
+      ],
+      "title": "Relationship",
+      "type": "object"
+    },
+    "Subject": {
+      "additionalProperties": false,
+      "properties": {
+        "identifier_lock": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdentifierLock"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "parameters": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Parameters",
+          "type": "object"
+        },
+        "subject_id": {
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject_id"
+      ],
+      "title": "Subject",
+      "type": "object"
+    },
+    "TraceNode": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "op": {
+          "title": "Op",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "result": {
+          "title": "Result",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "path",
+        "op",
+        "result"
+      ],
+      "title": "TraceNode",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Everything needed for replay: recorded inputs plus the recorded result.",
+  "properties": {
+    "context": {
+      "$ref": "#/$defs/Context"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "record": {
+      "$ref": "#/$defs/AssessmentRecord"
+    },
+    "relationships": {
+      "items": {
+        "$ref": "#/$defs/Relationship"
+      },
+      "title": "Relationships",
+      "type": "array"
+    },
+    "requirement": {
+      "additionalProperties": true,
+      "title": "Requirement",
+      "type": "object"
+    }
+  },
+  "required": [
+    "requirement",
+    "findings",
+    "relationships",
+    "context",
+    "record"
+  ],
+  "title": "RecordedAssessment",
+  "type": "object"
+}

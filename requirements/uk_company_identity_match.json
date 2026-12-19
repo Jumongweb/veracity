@@ -1,0 +1,58 @@
+{
+  "condition": {
+    "all": [
+      {
+        "finding": "registry_record_found",
+        "predicate": "finding_equals",
+        "value": true
+      },
+      {
+        "finding": "company_number_exact_match",
+        "predicate": "finding_equals",
+        "value": true
+      },
+      {
+        "finding": "normalised_name_match",
+        "predicate": "finding_equals",
+        "value": true
+      }
+    ]
+  },
+  "evidence_roles": [
+    {
+      "required": true,
+      "role": "companies_house_profile",
+      "source_ids": [
+        "companies_house"
+      ]
+    }
+  ],
+  "jurisdiction": "GB",
+  "limitations": [
+    "Establishes only a scoped registry identity match."
+  ],
+  "matching": {
+    "fuzzy_matching": false,
+    "identifier_rule": "exact_company_number",
+    "name_rule": "unicode_casefold_whitespace_punctuation_v1"
+  },
+  "on_contradiction": "indeterminate",
+  "on_dependency_unknown": "indeterminate",
+  "on_missing_evidence": "indeterminate",
+  "on_unavailable_source": "indeterminate",
+  "parameters_schema": {
+    "company_number": {
+      "required": true,
+      "type": "string"
+    },
+    "stated_name": {
+      "required": true,
+      "type": "string"
+    }
+  },
+  "purpose": "supplier_due_diligence",
+  "requirement_id": "uk_company_identity_match",
+  "requires_identifier_lock": true,
+  "status": "draft",
+  "version": "0.1.0"
+}

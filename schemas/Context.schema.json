@@ -1,0 +1,199 @@
+{
+  "$defs": {
+    "EvidenceStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "present",
+            "missing_not_provided",
+            "not_found",
+            "source_unavailable",
+            "forbidden_or_not_authorised",
+            "stale_or_rollback_suspected"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "status"
+      ],
+      "title": "EvidenceStatus",
+      "type": "object"
+    },
+    "IdentifierLock": {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor"
+        },
+        "entity_id": {
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "jurisdiction": {
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "locked_at": {
+          "title": "Locked At",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "human_confirmed",
+            "caller_asserted",
+            "deterministic_unique_match"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "purpose_id": {
+          "title": "Purpose Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "purpose_id",
+        "entity_id",
+        "jurisdiction",
+        "locked_at"
+      ],
+      "title": "IdentifierLock",
+      "type": "object"
+    },
+    "Subject": {
+      "additionalProperties": false,
+      "properties": {
+        "identifier_lock": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdentifierLock"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "parameters": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "default": {},
+          "title": "Parameters",
+          "type": "object"
+        },
+        "subject_id": {
+          "title": "Subject Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject_id"
+      ],
+      "title": "Subject",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "assessed_at": {
+      "title": "Assessed At",
+      "type": "string"
+    },
+    "evidence_status": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvidenceStatus"
+      },
+      "title": "Evidence Status",
+      "type": "array"
+    },
+    "missing_blobs": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Blobs",
+      "type": "array"
+    },
+    "purpose_id": {
+      "title": "Purpose Id",
+      "type": "string"
+    },
+    "resolution_status": {
+      "default": "resolved_to_ratified_template",
+      "enum": [
+        "resolved_to_ratified_template",
+        "needs_human",
+        "unresolved",
+        "rejected_out_of_scope"
+      ],
+      "title": "Resolution Status",
+      "type": "string"
+    },
+    "scope": {
+      "title": "Scope",
+      "type": "string"
+    },
+    "subject": {
+      "$ref": "#/$defs/Subject"
+    },
+    "synthetic": {
+      "default": false,
+      "title": "Synthetic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "assessed_at",
+    "purpose_id",
+    "scope",
+    "subject"
+  ],
+  "title": "Context",
+  "type": "object"
+}

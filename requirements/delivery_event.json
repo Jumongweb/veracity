@@ -1,0 +1,26 @@
+{
+  "condition": {
+    "finding": "delivery_event_evidence_establishes",
+    "predicate": "finding_equals",
+    "value": true
+  },
+  "evidence_roles": [
+    {
+      "required": true,
+      "role": "proof_of_delivery",
+      "source_ids": []
+    }
+  ],
+  "jurisdiction": "GB",
+  "limitations": [
+    "Dispatch is not delivery; an invoice alone does not establish delivery."
+  ],
+  "on_contradiction": "indeterminate",
+  "on_dependency_unknown": "indeterminate",
+  "on_missing_evidence": "indeterminate",
+  "on_unavailable_source": "indeterminate",
+  "purpose": "supplier_due_diligence",
+  "requirement_id": "delivery_event",
+  "status": "draft",
+  "version": "0.1.0"
+}

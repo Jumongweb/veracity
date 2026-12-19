@@ -1,0 +1,50 @@
+{
+  "adverse_review_triggers": [
+    {
+      "finding": "potential_sanctions_match",
+      "value": true
+    }
+  ],
+  "condition": {
+    "all": [
+      {
+        "finding": "list_structurally_valid",
+        "predicate": "finding_equals",
+        "value": true
+      },
+      {
+        "finding": "rollback_check",
+        "predicate": "finding_equals",
+        "value": "passed"
+      },
+      {
+        "finding": "potential_sanctions_match",
+        "predicate": "finding_equals",
+        "value": false
+      }
+    ]
+  },
+  "evidence_roles": [
+    {
+      "required": true,
+      "role": "sanctions_capture",
+      "source_ids": [
+        "uk_sanctions_list"
+      ]
+    }
+  ],
+  "jurisdiction": "GB",
+  "limitations": [
+    "No exact match was found in the named lists, versions and fields using the stated method; fuzzy matching was not performed.",
+    "No match does not mean the subject is clear against every regime, alias or list."
+  ],
+  "on_contradiction": "indeterminate",
+  "on_dependency_unknown": "indeterminate",
+  "on_missing_evidence": "indeterminate",
+  "on_stale_or_rollback": "indeterminate",
+  "on_unavailable_source": "indeterminate",
+  "purpose": "supplier_due_diligence",
+  "requirement_id": "uk_sanctions_exact_screen",
+  "status": "draft",
+  "version": "0.1.0"
+}

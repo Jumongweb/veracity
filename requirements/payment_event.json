@@ -1,0 +1,26 @@
+{
+  "condition": {
+    "finding": "payment_event_evidence_establishes",
+    "predicate": "finding_equals",
+    "value": true
+  },
+  "evidence_roles": [
+    {
+      "required": true,
+      "role": "payment_evidence",
+      "source_ids": []
+    }
+  ],
+  "jurisdiction": "GB",
+  "limitations": [
+    "An invoice is not proof of payment."
+  ],
+  "on_contradiction": "indeterminate",
+  "on_dependency_unknown": "indeterminate",
+  "on_missing_evidence": "indeterminate",
+  "on_unavailable_source": "indeterminate",
+  "purpose": "supplier_due_diligence",
+  "requirement_id": "payment_event",
+  "status": "draft",
+  "version": "0.1.0"
+}

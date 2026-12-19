@@ -1,0 +1,13 @@
+{
+  "composition": "any_not_established_then_any_indeterminate_then_all_established",
+  "note": "Profile-specific composition, not universal. Ratify before use.",
+  "permits_indeterminate_dic": false,
+  "profile_id": "uk_trade_document_demo",
+  "required_requirements": [
+    "uk_company_identity_match",
+    "uk_sanctions_exact_screen",
+    "invoice_arithmetic_consistent"
+  ],
+  "status": "draft",
+  "version": "0.1.0"
+}

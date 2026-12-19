@@ -1,0 +1,36 @@
+{
+  "condition": {
+    "all": [
+      {
+        "finding": "c2pa_outcome",
+        "predicate": "finding_equals",
+        "value": "present_valid"
+      },
+      {
+        "finding": "c2pa_trust",
+        "predicate": "finding_equals",
+        "value": "trusted_under_config"
+      }
+    ]
+  },
+  "evidence_roles": [
+    {
+      "required": true,
+      "role": "c2pa_check",
+      "source_ids": []
+    }
+  ],
+  "jurisdiction": "GB",
+  "limitations": [
+    "Asks specifically for C2PA-verifiable provenance; a missing manifest does not by itself indicate forgery.",
+    "Manifest validity and trust-list status are separate; the trust-list version is recorded."
+  ],
+  "on_contradiction": "indeterminate",
+  "on_dependency_unknown": "indeterminate",
+  "on_missing_evidence": "indeterminate",
+  "on_unavailable_source": "indeterminate",
+  "purpose": "supplier_due_diligence",
+  "requirement_id": "artefact_c2pa_provenance",
+  "status": "draft",
+  "version": "0.1.0"
+}

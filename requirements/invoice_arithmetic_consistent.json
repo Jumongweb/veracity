@@ -1,0 +1,26 @@
+{
+  "condition": {
+    "finding": "arithmetic_consistent",
+    "predicate": "finding_equals",
+    "value": true
+  },
+  "evidence_roles": [
+    {
+      "required": true,
+      "role": "invoice_fields",
+      "source_ids": []
+    }
+  ],
+  "jurisdiction": "GB",
+  "limitations": [
+    "Arithmetic consistency does not show the invoiced goods or services exist."
+  ],
+  "on_contradiction": "indeterminate",
+  "on_dependency_unknown": "indeterminate",
+  "on_missing_evidence": "indeterminate",
+  "on_unavailable_source": "indeterminate",
+  "purpose": "supplier_due_diligence",
+  "requirement_id": "invoice_arithmetic_consistent",
+  "status": "draft",
+  "version": "0.1.0"
+}

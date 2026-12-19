@@ -1,0 +1,22 @@
+{
+  "_comment": "Hand-specified expected output for the synthetic golden scenario (brief 27). Findings are fixture inputs; no live source was used.",
+  "synthetic": true,
+  "scenario": "Acme Supplies Ltd, company 01234567, INV-77, GBP 52,400.00, delivery 2026-09-14; no carrier, recipient or bank evidence supplied",
+  "per_requirement": {
+    "artefact_integrity": {"status": "completed", "state": "ESTABLISHED", "rule_branch": "sufficiency_condition_satisfied"},
+    "artefact_c2pa_provenance": {"status": "completed", "state": "NOT_ESTABLISHED",
+      "rule_branch": "sufficiency_condition_not_satisfied:condition.all[0],condition.all[1]"},
+    "invoice_arithmetic_consistent": {"status": "completed", "state": "ESTABLISHED", "rule_branch": "sufficiency_condition_satisfied"},
+    "uk_company_identity_match": {"status": "completed", "state": "ESTABLISHED", "rule_branch": "sufficiency_condition_satisfied"},
+    "uk_sanctions_exact_screen": {"status": "completed", "state": "ESTABLISHED", "rule_branch": "sufficiency_condition_satisfied"},
+    "shipment_event": {"status": "completed", "state": "INDETERMINATE", "rule_branch": "required_evidence_missing",
+      "missing": [{"status": "missing_not_provided", "evidence_role": "shipment_evidence"}]},
+    "delivery_event": {"status": "completed", "state": "INDETERMINATE", "rule_branch": "required_evidence_missing",
+      "missing": [{"status": "missing_not_provided", "evidence_role": "proof_of_delivery"}]},
+    "payment_event": {"status": "completed", "state": "INDETERMINATE", "rule_branch": "required_evidence_missing",
+      "missing": [{"status": "missing_not_provided", "evidence_role": "payment_evidence"}]}
+  },
+  "composite": null,
+  "composite_note": "No ratified profile was applied, so per-requirement results only (brief 15.2).",
+  "dic_eligibility_for_indeterminate_events": {"eligible": false, "reason_contains": "indeterminate_not_permitted_by_profile"}
+}

@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "actor": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actor"
+    },
+    "entity_id": {
+      "title": "Entity Id",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Refs",
+      "type": "array"
+    },
+    "jurisdiction": {
+      "title": "Jurisdiction",
+      "type": "string"
+    },
+    "locked_at": {
+      "title": "Locked At",
+      "type": "string"
+    },
+    "method": {
+      "enum": [
+        "human_confirmed",
+        "caller_asserted",
+        "deterministic_unique_match"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "purpose_id": {
+      "title": "Purpose Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "method",
+    "purpose_id",
+    "entity_id",
+    "jurisdiction",
+    "locked_at"
+  ],
+  "title": "IdentifierLock",
+  "type": "object"
+}

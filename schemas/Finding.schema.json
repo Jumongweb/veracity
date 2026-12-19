@@ -1,0 +1,102 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "capture_ids": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Capture Ids",
+      "type": "array"
+    },
+    "evidence_id": {
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "finding_id": {
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "limitations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "locator": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Locator"
+    },
+    "method_id": {
+      "title": "Method Id",
+      "type": "string"
+    },
+    "method_version": {
+      "title": "Method Version",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "origin": {
+      "enum": [
+        "external_capture",
+        "deterministic_artefact",
+        "requester_supplied",
+        "derived"
+      ],
+      "title": "Origin",
+      "type": "string"
+    },
+    "role": {
+      "title": "Role",
+      "type": "string"
+    },
+    "synthetic": {
+      "default": false,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Value"
+    }
+  },
+  "required": [
+    "finding_id",
+    "name",
+    "value",
+    "role",
+    "origin",
+    "evidence_id",
+    "method_id",
+    "method_version"
+  ],
+  "title": "Finding",
+  "type": "object"
+}

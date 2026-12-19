@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "AuthenticityMethod": {
+      "additionalProperties": false,
+      "properties": {
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "method_assurance": {
+          "title": "Method Assurance",
+          "type": "string"
+        },
+        "source_signed": {
+          "title": "Source Signed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "method",
+        "source_signed",
+        "method_assurance",
+        "limitations"
+      ],
+      "title": "AuthenticityMethod",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "capture_id": {
+      "title": "Capture Id",
+      "type": "string"
+    },
+    "org_id": {
+      "title": "Org Id",
+      "type": "string"
+    },
+    "outcome": {
+      "default": "success",
+      "enum": [
+        "success",
+        "not_found",
+        "forbidden",
+        "unavailable",
+        "timeout",
+        "rate_limited",
+        "invalid_response",
+        "schema_changed",
+        "stale_or_rollback_suspected",
+        "not_configured"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "purpose_id": {
+      "title": "Purpose Id",
+      "type": "string"
+    },
+    "request": {
+      "additionalProperties": true,
+      "title": "Request",
+      "type": "object"
+    },
+    "response": {
+      "additionalProperties": true,
+      "title": "Response",
+      "type": "object"
+    },
+    "retriever": {
+      "additionalProperties": true,
+      "title": "Retriever",
+      "type": "object"
+    },
+    "schema_version": {
+      "default": "capture-record-0.3",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "signature": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Signature"
+    },
+    "source_authenticity_method": {
+      "$ref": "#/$defs/AuthenticityMethod"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_metadata": {
+      "additionalProperties": true,
+      "title": "Source Metadata",
+      "type": "object"
+    },
+    "synthetic": {
+      "default": false,
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "timestamp": {
+      "additionalProperties": true,
+      "title": "Timestamp",
+      "type": "object"
+    },
+    "transport": {
+      "additionalProperties": true,
+      "title": "Transport",
+      "type": "object"
+    },
+    "validation": {
+      "additionalProperties": true,
+      "title": "Validation",
+      "type": "object"
+    }
+  },
+  "required": [
+    "capture_id",
+    "org_id",
+    "source_id",
+    "purpose_id",
+    "request",
+    "transport",
+    "response",
+    "source_metadata",
+    "validation",
+    "source_authenticity_method",
+    "retriever",
+    "timestamp"
+  ],
+  "title": "CaptureRecord",
+  "type": "object"
+}
